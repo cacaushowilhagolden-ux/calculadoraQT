@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora REAL ÷ META × 100</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f9;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+    }
+
+    .container {
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 16px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        width: 100%;
+        max-width: 420px;
+    }
+
+    h1 {
+        text-align: center;
+        font-size: 24px;
+        margin-bottom: 25px;
+        color: #333;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: bold;
+        color: #555;
+    }
+
+    input {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 18px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 18px;
+        box-sizing: border-box;
+    }
+
+    button {
+        width: 100%;
+        padding: 14px;
+        font-size: 18px;
+        font-weight: bold;
+        background: #007bff;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #0056b3;
+    }
+
+    .resultado {
+        margin-top: 25px;
+        padding: 18px;
+        background: #eaf7ea;
+        border: 1px solid #b7e0b7;
+        border-radius: 8px;
+        text-align: center;
+        font-size: 28px;
+        font-weight: bold;
+        color: #2d7a2d;
+    }
+
+    .erro {
+        background: #fdeaea;
+        border-color: #f5b5b5;
+        color: #c0392b;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Calculadora de Meta (%)</h1>
+
+    <label for="real">REAL</label>
+    <input type="number" id="real" step="any" placeholder="Digite o valor real">
+
+    <label for="meta">META</label>
+    <input type="number" id="meta" step="any" placeholder="Digite o valor da meta">
+
+    <button onclick="calcular()">Calcular</button>
+
+    <div id="resultado" class="resultado" style="display:none;"></div>
+</div>
+
+<script>
+function calcular() {
+    const real = parseFloat(document.getElementById('real').value.replace(',', '.'));
+    const meta = parseFloat(document.getElementById('meta').value.replace(',', '.'));
+    const resultado = document.getElementById('resultado');
+
+    if (isNaN(real) || isNaN(meta)) {
+        resultado.style.display = 'block';
+        resultado.className = 'resultado erro';
+        resultado.textContent = 'Preencha os dois campos.';
+        return;
+    }
+
+    if (meta === 0) {
+        resultado.style.display = 'block';
+        resultado.className = 'resultado erro';
+        resultado.textContent = 'A META não pode ser zero.';
+        return;
+    }
+
+    const percentual = (real / meta) * 100;
+
+    resultado.style.display = 'block';
+    resultado.className = 'resultado';
+    resultado.textContent = percentual.toFixed(2).replace('.', ',') + '%';
+}
+</script>
+
+</body>
+</html>
+
